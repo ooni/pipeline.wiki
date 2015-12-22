@@ -1,7 +1,7 @@
 Here's a quick outline (by joe) of the ooni-pipeline process at the moment.
 
-* ooni-backend machines upload "raw reports" (yaml files) to the ooni-incoming S3 bucket.
-* those reports get copied to the ooni-private S3 bucket (this 2nd step is for permissions trickery).
+* ooni-backend machines upload "raw reports" (yaml files) to the ooni-incoming S3 bucket. (this is an `aws s3 mv ...` command run from a crontab).
+* those reports get copied to the ooni-private S3 bucket (this 2nd step is for permissions trickery). (another `aws s3 mv ...` command from cron).
 * the `invoke bins_to_sanitised_streams --unsanitised-dir "s3n://ooni-private/reports-raw" --sanitised-dir "s3n://ooni-public" --date-interval 2012-12-01-2016-01-01 --workers 32` command from this repo does some sanitisation and aggregates the reports by date (the folders ("bins") correspond to a pipeline date, not the report measurement date) into json streams in the ooni-public bucket.
 * the `invoke streams_to_db --streams-dir "s3n://ooni-public/json"` command reads the json streams and puts each report entry (there are many entries in a report) as a row into the postgres db.
 
