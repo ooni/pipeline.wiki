@@ -4,7 +4,7 @@ Here's a quick outline (by joe) of the ooni-pipeline process at the moment.
 ```
     find /data/bouncer/archive -type f -print0 \
         | xargs -0 -I FILE \
-                aws s3 mv FILE s3://ooni-incoming/
+                aws s3 mv FILE s3://ooni-incoming/yaml/
 ```
 * those reports get copied to the ooni-private S3 bucket (this 2nd step is for permissions trickery). Another daily cron job:
 ```
@@ -14,11 +14,11 @@ Here's a quick outline (by joe) of the ooni-pipeline process at the moment.
     # should be able to do this filtering with the aws --exclude and --include,
     # but I can't get that to work.
     
-    aws s3 ls s3://ooni-incoming \
+    aws s3 ls s3://ooni-incoming/yaml/ \
             | awk '{print $4}' \
             | grep '.yamloo$' \
             | xargs -I FILE \
-                    aws s3 mv s3://ooni-incoming/FILE \
+                    aws s3 mv s3://ooni-incoming/yaml/FILE \
                               s3://ooni-private/reports-raw/yaml/$date_bin/
 ```
 
